@@ -1,4 +1,3 @@
-
 body {
     background: #6b0f1a;
     color: #ffd700;
@@ -31,9 +30,11 @@ h1 {
     max-width: 88vw;
     height: auto;
 }
+
 #tree.placing {
     outline: 3px dashed gold;
 }
+
 button {
     background-color: #d4af37;
     color: #4a0810;
@@ -45,15 +46,17 @@ button {
     cursor: pointer;
     margin-top: 10px;
 }
+
 button.outline {
     background: transparent;
     color: #ffd700;
     border: 2px solid #ffd700;
 }
+
 .gift {
     position: absolute;
     width: 10%;
-   transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
 }
 
 .gift-hover {
@@ -62,4 +65,72 @@ button.outline {
 
 #tree.placing .gift {
     pointer-events: none;
+}
+
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 60px;
+    height: 60px;
+    padding: 8px;
+    object-fit: contain;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: rgba (225, 215, 0, 0.08);
+    cursor: pointer;
+    transition: 0.2s case;
+}
+
+#picker input:checked+img {
+    border-color: #ffd700;
+    background: rgba (225, 215, 0, 0.25);
+    box-shadow: 0 0 12px rgba (225, 215, 0, 0.6);
+    transform: scale(1.1)
+}
+
+dialog {
+    background: #4a0810;
+    color: #ffd700;
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 360px;
+    width: 90%;
+    box-shadow: 1 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #ffd700;
+    box-shadow: 0 0 8px rgba (255, 215, 0, 0.4);
+}
+
+.note {
+    font-size: 13px;
+    color: #e6c27a;
+    text-align: center;
+    margin: 4px 0;
 }
