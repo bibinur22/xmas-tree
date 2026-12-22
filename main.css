@@ -134,3 +134,10 @@ textarea:focus {
     text-align: center;
     margin: 4px 0;
 }
+
+.gift {
+    position: absolute;
+    width: 45px;
+    transform: translate (-50%, -50%;)
+    cursor: pointer;
+}
