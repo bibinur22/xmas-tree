@@ -1,161 +1,163 @@
 body {
-    background-color: #4a0810;
-    background-image:
-        radial-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2) 2px, transparent 4 px),
-        radial-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1) 1px, transparent 3 px),
-        radial-gradient(circle at top, #6b0f6b 0%, #24030b 100%)
-        animation: snowBg 15s linear infinite;
-        color: #ffffff;
-        text-align: center;
-        font-family: cursive, sans-serif;
-        font-size: min(18px);
-        padding: 16px;
-        min-height: 100vh;
-        margin: 0;
-        overflow-x: hidden;
-    }
+    background: radial-gradient(circle at top, #4a0810 0%, #090a0f 100%) !important;   
+    color: #ffffff;
+    text-align: center;
+    font-family: cursive, sans-serif;
+    font-size: min(18px);
+    padding: 16px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+}
 
-    h1 {
-        color: white;
-        font-size: 30px;
-    }
+h1 {
+    color: white;
+    font-size: 30px;
+}
 
-    * {
-        box-sizing: border-box;
-    }
+* {
+    box-sizing: border-box;
+}
 
-    #tree {
-        position: relative;
-        width: fit-content;
-        margin: 16px auto;
-    }
+#tree {
+    position: relative;
+    width: fit-content;
+    margin: 16px auto;
+}
 
-    #treeimage {
-        display: block;
-        width: 300px;
-        max-width: 88vw;
-        height: auto;
-    }
+#treeimage {
+    display: block;
+    width: 300px;
+    max-width: 88vw;
+    height: auto;
+}
 
-    #tree.placing {
-        outline: 3px dashed gold;
-    }
+#tree.placing {
+    outline: 3px dashed gold;
+}
 
-    button {
-        background-color: #d4af37;
-        color: #4a0810;
-        border: none;
-        border-radius: 10px;
-        padding: 10px 20px;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-        margin-top: 10px;
-    }
+button {
+    background-color: #d4af37;
+    color: #4a0810;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
 
-    button.outline {
-        background: transparent;
-        color: #ffd700;
-        border: 2px solid #ffd700;
-    }
+button.outline {
+    background: transparent;
+    color: #ffd700;
+    border: 2px solid #ffd700;
+}
 
-    .gift {
-        position: absolute;
-        width: 10%;
-        transform: translate(-50%, -50%);
-    }
+.gift {
+    position: absolute;
+    width: 10%;
+    transform: translate(-50%, -50%);
+}
 
-    .gift-hover {
-        transition: translate (-50%, -50%) scale (1.2);
-    }
+.gift-hover {
+    transition: translate (-50%, -50%) scale (1.2);
+}
 
-    #tree.placing .gift {
-        pointer-events: none;
-    }
+#tree.placing .gift {
+    pointer-events: none;
+}
 
-    #picker {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        margin: 12px 0;
-    }
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+}
 
-    #picker input {
-        position: absolute;
-        opacity: 0;
-    }
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
 
-    #picker img {
-        width: 60px;
-        height: 60px;
-        padding: 8px;
-        object-fit: contain;
-        border: 2px solid transparent;
-        border-radius: 12px;
-        background: rgba (225, 215, 0, 0.08);
-        cursor: pointer;
-        transition: 0.2s case;
-    }
+#picker img {
+    width: 60px;
+    height: 60px;
+    padding: 8px;
+    object-fit: contain;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: rgba (225, 215, 0, 0.08);
+    cursor: pointer;
+    transition: 0.2s case;
+}
 
-    #picker input:checked+img {
-        border-color: #ffd700;
-        background: rgba (225, 215, 0, 0.25);
-        box-shadow: 0 0 12px rgba (225, 215, 0, 0.6);
-        transform: scale(1.1)
-    }
+#picker input:checked+img {
+    border-color: #ffd700;
+    background: rgba (225, 215, 0, 0.25);
+    box-shadow: 0 0 12px rgba (225, 215, 0, 0.6);
+    transform: scale(1.1)
+}
 
-    dialog {
-        background: #4a0810;
-        color: #ffd700;
-        border: 2px solid #d4af37;
-        border-radius: 16px;
-        padding: 24px;
-        max-width: 360px;
-        width: 90%;
-        box-shadow: 1 10px 30px rgba(0, 0, 0, 0.7);
-    }
+dialog {
+    background: #4a0810;
+    color: #ffd700;
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 360px;
+    width: 90%;
+    box-shadow: 1 10px 30px rgba(0, 0, 0, 0.7);
+}
 
-    dialog::backdrop {
-        background: rgba(0, 0, 0, 0.75);
-    }
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
 
-    form {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        text-align: left;
-    }
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
 
-    input[type="text"]:focus,
-    textarea:focus {
-        outline: none;
-        border-color: #ffd700;
-        box-shadow: 0 0 8px rgba (255, 215, 0, 0.4);
-    }
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #ffd700;
+    box-shadow: 0 0 8px rgba (255, 215, 0, 0.4);
+}
 
-    .note {
-        font-size: 13px;
-        color: #e6c27a;
-        text-align: center;
-        margin: 4px 0;
-    }
+.note {
+    font-size: 13px;
+    color: #e6c27a;
+    text-align: center;
+    margin: 4px 0;
+}
 
-    .gift {
-        position: absolute;
-        width: 45px;
-        transform: translate (-50%, -50%);
-        cursor: pointer;
-    }
+.gift {
+    position: absolute;
+    width: 45px;
+    transform: translate (-50%, -50%);
+    cursor: pointer;
+}
 
-   
+body::before {
+    content: "❄   ❅   ❆   ❄   ❅    ❆     ❄     ❅   ❆   ❄     ❅      ❆    ❄    ❅   ❆    ❄    ❅   ❆    ❄    ❅   ❆    ❄    ❅    ❆    ❄    ❅  ❆    ❄    ❅   ❆    ❄    ❅   ❆    ❄    ❅";
+    position: fixed;
+    top: -10%;
+    left: 0;
+    width: 100%;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 50px;
+    animation: snowFall 10s linear infinite;
+    pointer-events: none;
+    z-index: 9999;
+}
 
-    @keyframes snowFall {
-        0% {
-            transform: translateY(0);
-        }
-
-        100% {
-            transform: translateY(110vh);
-        }
-    }
+@keyframes snowFall {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(110vh);}
+}
